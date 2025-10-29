@@ -1,9 +1,14 @@
-import tkinter as tk
+from PyQt6.QtWidgets import QApplication
+from app.views.main_window import MainWindow
 
-def main() -> None:
-    root = tk.Tk()
+def main() -> int:
+    app = QApplication([])
 
-    root.mainloop()
+    main_window = MainWindow()
+    main_window.show()
+
+    return app.exec()
+
 
 if __name__ == '__main__':
     main()
