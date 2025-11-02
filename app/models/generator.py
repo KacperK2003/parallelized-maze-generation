@@ -1,6 +1,8 @@
 from abc import ABC, abstractmethod
 
+from maze import Maze
+
 class Generator(ABC):
     @abstractmethod
-    def generate(rows: int, columns: int) -> list:
+    def generate(maze: Maze):
         raise NotImplementedError()
