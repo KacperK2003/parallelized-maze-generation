@@ -5,5 +5,5 @@ class BinaryTreeGenerator(Generator):
     def __init__(self):
         super().__init__()
 
-    def generate(maze: Maze):
+    def generate(self, maze: Maze):
         print('Generowanie labiryntu')

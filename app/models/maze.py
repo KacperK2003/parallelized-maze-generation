@@ -8,7 +8,7 @@ class Maze:
         self.grid = [[Cell(x, y) for x in range(columns)] for y in range(rows)]
 
     def generate_maze(self, generator: Generator):
-        generator(self)
+        generator.generate(self)
 
     def reset_maze(self):
         for row in self.grid:

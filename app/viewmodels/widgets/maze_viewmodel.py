@@ -1,6 +1,7 @@
 from PyQt6.QtCore import QObject, pyqtSignal
 
 from app.models.maze import Maze
+from app.models.binary_tree_generator import BinaryTreeGenerator
 
 class MazeViewModel(QObject):
     #maze_updated = pyqtSignal(Maze)
@@ -20,7 +21,7 @@ class MazeViewModel(QObject):
      #   self.maze_updated.emit(self._maze)
     
     def on_generate_sequential(self):
-        print('test1')
+        self._maze.generate_maze(BinaryTreeGenerator())
 
     def on_generate_parallel(self):
         print('test2')
