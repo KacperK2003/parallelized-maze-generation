@@ -22,7 +22,6 @@ class Maze:
         if y >= self.rows - 1:
             return None
         
-        #return self.grid[x][y + 1]
         return self.grid[y + 1][x]
     
     def get_cells_east_neighbor(self, cell: Cell):
@@ -32,5 +31,4 @@ class Maze:
         if x >= self.columns - 1:
             return None
         
-        #return self.grid[x + 1][y]
         return self.grid[y][x + 1]
