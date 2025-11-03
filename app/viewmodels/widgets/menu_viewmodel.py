@@ -4,6 +4,8 @@ class MenuViewModel(QObject):
     generate_sequential = pyqtSignal()
     generate_parallel = pyqtSignal()
 
+    generation_finished = pyqtSignal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
 

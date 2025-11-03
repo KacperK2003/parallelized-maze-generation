@@ -32,7 +32,6 @@ class MazeViewModel(QObject):
         self._worker = MazeGenerationWorker(self._maze, BinaryTreeGenerator)
         self._worker.moveToThread(self._thread)
 
-        # Połączenie sygnałów
         self._thread.started.connect(self._worker.run)
         self._worker.cell_updated.connect(self.cell_updated.emit)
         self._worker.finished.connect(self.on_generation_finished)
@@ -42,11 +41,9 @@ class MazeViewModel(QObject):
 
         self._thread.start()
 
-        #self._maze.generate_maze(BinaryTreeGenerator(lambda x, y: self.cell_updated.emit(x, y)))
-
     def on_generate_parallel(self):
         print('test2')
 
     def on_generation_finished(self):
         self.generation_finished.emit()
-        #self._thread = None
+        #self._thread = None #Psuje QThread: Destroyed while thread '' is still running
