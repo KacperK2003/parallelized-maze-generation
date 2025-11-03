@@ -11,13 +11,11 @@ class MazeWidget(QWidget):
         self._viewmodel = viewmodel
         self.maze_widget_size = maze_widget_size
         self.maze_cell_size = maze_cell_size
-        #self._viewmodel.maze_updated.connect(self.update_canvas)
 
         self.init_ui()
 
+        self._viewmodel.generation_started.connect(self.clear_canvas)
         self._viewmodel.cell_updated.connect(self.update_cell)
-
-        #self._viewmodel.update_maze()
 
     def init_ui(self):
         self.vbox = QVBoxLayout()
@@ -29,15 +27,33 @@ class MazeWidget(QWidget):
         self.label.setContentsMargins(0, 0, 0, 0)
 
         self.canvas = QPixmap(self.maze_widget_size)
-        self.canvas.fill(Qt.GlobalColor.black)
+        self.clear_canvas()
         self.label.setPixmap(self.canvas)
 
         self.vbox.addWidget(self.label)
         self.setLayout(self.vbox)
 
     def update_cell(self, x: int, y: int):
+        cell = self._viewmodel.get_cell(x, y)
+        cell_w, cell_h = self.maze_cell_size.width(), self.maze_cell_size.height()
+        x0, y0 = x * cell_w, y * cell_h
+        x1, y1 = x0 + cell_w - 1, y0 + cell_h - 1
+
         with QPainter(self.canvas) as painter:
-            painter.setPen(Qt.GlobalColor.white)
-            cell_w, cell_h = self.maze_cell_size.width(), self.maze_cell_size.height()
-            painter.drawRect(x * cell_w, y * cell_h, cell_w, cell_h)
+            pen = QPen(Qt.GlobalColor.white)
+            pen.setWidth(1)
+            painter.setPen(pen)
+
+            if cell.walls[cell.Direction.NORTH]:
+                painter.drawLine(x0, y0, x1, y0)
+            if cell.walls[cell.Direction.SOUTH]:
+                painter.drawLine(x0, y1, x1, y1)
+            if cell.walls[cell.Direction.WEST]:
+                painter.drawLine(x0, y0, x0, y1)
+            if cell.walls[cell.Direction.EAST]:
+                painter.drawLine(x1, y0, x1, y1)
+
         self.label.setPixmap(self.canvas)
+
+    def clear_canvas(self):
+        self.canvas.fill(Qt.GlobalColor.black)

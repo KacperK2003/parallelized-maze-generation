@@ -12,7 +12,7 @@ class MainWindow(QMainWindow):
 
         TITLE = 'Parallelized Maze Generation'
         WINDOW_SIZE = QSize(1024, 720)
-        MAZE_WIDGET_SIZE = QSize(720, 720)
+        MAZE_WIDGET_SIZE = QSize(700, 700)
         MAZE_CELL_SIZE = QSize(10, 10)
 
         self.setWindowTitle(TITLE)

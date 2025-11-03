@@ -4,8 +4,8 @@ from app.models.maze import Maze
 from app.models.binary_tree_generator import BinaryTreeGenerator
 
 class MazeViewModel(QObject):
-    #maze_updated = pyqtSignal(Maze)
     cell_updated = pyqtSignal(int, int)
+    generation_started = pyqtSignal()
 
     generate_sequential = pyqtSignal()
     generate_parallel = pyqtSignal()
@@ -17,14 +17,14 @@ class MazeViewModel(QObject):
         self.generate_sequential.connect(self.on_generate_sequential)
         self.generate_parallel.connect(self.on_generate_parallel)
 
-    #def update_maze(self):
-     #   self.maze_updated.emit(self._maze)
+    def get_cell(self, x: int, y: int):
+        return self._maze.grid[y][x]
     
     def on_generate_sequential(self):
-        self._maze.generate_maze(BinaryTreeGenerator())
+        self._maze.reset_maze()
+        self.generation_started.emit()
+        self._maze.generate_maze(BinaryTreeGenerator(lambda x, y: self.cell_updated.emit(x, y)))
 
     def on_generate_parallel(self):
         print('test2')
 
-    def update_cell(self, x, y):
-        self.cell_updated.emit(x, y)

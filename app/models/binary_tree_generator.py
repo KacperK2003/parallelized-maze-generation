@@ -1,9 +1,33 @@
+import random as rnd
+
 from app.models.generator import Generator
 from app.models.maze import Maze
 
 class BinaryTreeGenerator(Generator):
-    def __init__(self):
+    def __init__(self, on_cell_updated_callback=None):
         super().__init__()
+        self.on_cell_updated_callback = on_cell_updated_callback
 
     def generate(self, maze: Maze):
-        print('Generowanie labiryntu')
+        for row in maze.grid:
+            for cell in row:
+                if cell.x >= maze.columns - 1 and cell.y >= maze.rows - 1:
+                    if self.on_cell_updated_callback:
+                        self.on_cell_updated_callback(cell.x, cell.y)
+
+                neighbors = []
+
+                south = (maze.get_cells_south_neighbor(cell), cell.Direction.SOUTH)
+                east = (maze.get_cells_east_neighbor(cell), cell.Direction.EAST)
+
+                if south[0]:
+                    neighbors.append(south)
+                if east[0]:
+                    neighbors.append(east)
+
+                if len(neighbors) > 0:
+                    neighbor, direction = rnd.choice(neighbors)
+                    neighbor.remove_wall(direction.opposite)
+                    cell.remove_wall(direction)
+                    if self.on_cell_updated_callback:
+                        self.on_cell_updated_callback(cell.x, cell.y)

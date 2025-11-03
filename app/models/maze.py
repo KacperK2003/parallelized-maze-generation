@@ -15,3 +15,22 @@ class Maze:
             for cell in row:
                 cell.reset_cell()
                 
+    def get_cells_south_neighbor(self, cell: Cell):
+        x = cell.x
+        y = cell.y
+
+        if y >= self.rows - 1:
+            return None
+        
+        #return self.grid[x][y + 1]
+        return self.grid[y + 1][x]
+    
+    def get_cells_east_neighbor(self, cell: Cell):
+        x = cell.x
+        y = cell.y
+
+        if x >= self.columns - 1:
+            return None
+        
+        #return self.grid[x + 1][y]
+        return self.grid[y][x + 1]
