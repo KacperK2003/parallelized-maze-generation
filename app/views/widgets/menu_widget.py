@@ -4,7 +4,7 @@ from PyQt6.QtWidgets import QPushButton, QVBoxLayout, QWidget
 from app.viewmodels.widgets.menu_viewmodel import MenuViewModel
 
 class MenuWidget(QWidget):
-    def __init__(self, parent=None):
+    def __init__(self, viewmodel: MenuViewModel, parent=None):
         super().__init__(parent)
 
         vbox = QVBoxLayout()
@@ -19,6 +19,6 @@ class MenuWidget(QWidget):
         vbox.addWidget(gen_parallel_button)
         self.setLayout(vbox)
 
-        self._viewmodel = MenuViewModel()
+        self._viewmodel = viewmodel
         gen_sequence_button.clicked.connect(self._viewmodel.on_generate_sequential_clicked)
         gen_parallel_button.clicked.connect(self._viewmodel.on_generate_parallel_clicked)

@@ -1,6 +1,8 @@
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import QMainWindow, QPushButton, QHBoxLayout, QVBoxLayout, QLabel, QWidget
 
+from app.viewmodels.main_window_viewmodel import MainWindowViewModel
+
 from app.views.widgets.menu_widget import MenuWidget
 from app.views.widgets.maze_widget import MazeWidget
 
@@ -20,5 +22,8 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(center_widget)
 
         hbox = QHBoxLayout(center_widget)
-        hbox.addWidget(MazeWidget(MAZE_WIDGET_SIZE, MAZE_CELL_SIZE))
-        hbox.addWidget(MenuWidget())
+ 
+        self._viewmodel = MainWindowViewModel(MAZE_WIDGET_SIZE, MAZE_CELL_SIZE)
+
+        hbox.addWidget(MazeWidget(self._viewmodel.maze_viewmodel, MAZE_WIDGET_SIZE, MAZE_CELL_SIZE))
+        hbox.addWidget(MenuWidget(self._viewmodel.menu_viewmodel))

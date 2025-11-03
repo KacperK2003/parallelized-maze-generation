@@ -6,12 +6,11 @@ from app.viewmodels.widgets.maze_viewmodel import MazeViewModel
 from app.models.maze import Maze
 
 class MazeWidget(QWidget):
-    def __init__(self, maze_widget_size: QSize, maze_cell_size: QSize, parent=None):
+    def __init__(self, viewmodel: MazeViewModel, maze_widget_size: QSize, maze_cell_size: QSize, parent=None):
         super().__init__(parent)
+        self._viewmodel = viewmodel
         self.maze_widget_size = maze_widget_size
         self.maze_cell_size = maze_cell_size
-        self._viewmodel = MazeViewModel(int(maze_widget_size.width() / maze_cell_size.width()),
-                                        int(maze_widget_size.height() / maze_cell_size.height()))
         #self._viewmodel.maze_updated.connect(self.update_canvas)
 
         self.init_ui()
