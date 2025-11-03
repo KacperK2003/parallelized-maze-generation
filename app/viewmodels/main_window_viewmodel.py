@@ -17,9 +17,7 @@ class MainWindowViewModel(QObject):
         self.menu_viewmodel.generate_parallel.connect(self.on_generate_parallel)
         
     def on_generate_sequential(self):
-        print('test1')
-        pass
+        self.maze_viewmodel.generate_sequential.emit()
 
     def on_generate_parallel(self):
-        print('test2')
-        pass
+        self.maze_viewmodel.generate_parallel.emit()
