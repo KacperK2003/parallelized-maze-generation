@@ -1,4 +1,5 @@
 import random as rnd
+import time
 
 from app.models.generator import Generator
 from app.models.maze import Maze
@@ -31,3 +32,6 @@ class BinaryTreeGenerator(Generator):
                     cell.remove_wall(direction)
                     if self.on_cell_updated_callback:
                         self.on_cell_updated_callback(cell.x, cell.y)
+
+                # For GIL to free main thread.
+                time.sleep(0.001)
