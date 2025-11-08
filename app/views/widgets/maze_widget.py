@@ -40,6 +40,12 @@ class MazeWidget(QWidget):
         x1, y1 = x0 + cell_w - 1, y0 + cell_h - 1
 
         with QPainter(self.canvas) as painter:
+            black_pen = QPen(Qt.GlobalColor.black)
+            black_pen.setWidth(1)
+
+            painter.setPen(black_pen)
+            painter.drawLine(x0, y0, x1, y0)
+
             pen = QPen(Qt.GlobalColor.white)
             pen.setWidth(1)
             painter.setPen(pen)

@@ -26,8 +26,11 @@ class ParallelBinaryTreeGenerator(Generator):
                 pass
 
     def _process_section(self, maze, start_row, end_row):
-        for y in range(start_row, end_row):
+        for y in range(start_row, end_row + 1):
             for cell in maze.grid[y]:
+                if cell.x >= maze.columns - 1 and cell.y >= maze.rows - 1:
+                    if self.on_cell_updated_callback:
+                        self.on_cell_updated_callback(cell.x, cell.y)
                 neighbors = []
 
                 south = (maze.get_cells_south_neighbor(cell), cell.Direction.SOUTH)
