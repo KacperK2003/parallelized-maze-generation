@@ -46,9 +46,9 @@ class MazeWidget(QWidget):
             painter.setPen(black_pen)
             painter.drawLine(x0, y0, x1, y0)
 
-            pen = QPen(Qt.GlobalColor.white)
-            pen.setWidth(1)
-            painter.setPen(pen)
+            white_pen = QPen(Qt.GlobalColor.white)
+            white_pen.setWidth(1)
+            painter.setPen(white_pen)
 
             if cell.walls[cell.Direction.NORTH]:
                 painter.drawLine(x0, y0, x1, y0)
