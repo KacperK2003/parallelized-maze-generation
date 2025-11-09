@@ -4,6 +4,8 @@ import time
 from app.models.generator import Generator
 from app.models.maze import Maze
 
+from app.globals import ANIMATION_SYNC_TIME
+
 class BinaryTreeGenerator(Generator):
     def __init__(self, on_cell_updated_callback=None):
         super().__init__()
@@ -33,6 +35,5 @@ class BinaryTreeGenerator(Generator):
                     if self.on_cell_updated_callback:
                         self.on_cell_updated_callback(cell.x, cell.y)
 
-                # For GIL to free main thread.
-                #time.sleep(0.0000000001)
-                time.sleep(0.01)
+                # For GIL to free main thread and synchronization with animation.
+                time.sleep(ANIMATION_SYNC_TIME)

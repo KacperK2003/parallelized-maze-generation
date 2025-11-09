@@ -3,7 +3,7 @@ import random as rnd
 import time
 
 from app.models.generator import Generator
-from app.globals import NUM_OF_THREADS
+from app.globals import NUM_OF_THREADS, ANIMATION_SYNC_TIME
 
 class MultithreadedBinaryTreeGenerator(Generator):
     def __init__(self, on_cell_updated_callback=None):
@@ -49,4 +49,5 @@ class MultithreadedBinaryTreeGenerator(Generator):
                     if self.on_cell_updated_callback:
                         self.on_cell_updated_callback(cell.x, cell.y)
 
-                time.sleep(0.01)
+                # For GIL to free main thread and synchronization with animation.
+                time.sleep(ANIMATION_SYNC_TIME)

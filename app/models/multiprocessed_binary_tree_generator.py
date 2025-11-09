@@ -4,7 +4,7 @@ import multiprocessing
 
 from app.models.generator import Generator
 from app.models.cell import Cell
-from app.globals import NUM_OF_PROCESSES
+from app.globals import NUM_OF_PROCESSES, ANIMATION_SYNC_TIME
 
 class MultiprocessedBinaryTreeGenerator(Generator):
     def __init__(self, on_cell_updated_callback=None):
@@ -62,9 +62,6 @@ class MultiprocessedBinaryTreeGenerator(Generator):
             if self.on_cell_updated_callback:
                 self.on_cell_updated_callback(x, y)
 
-            #time.sleep(0.0000000000000001)
-            #time.sleep(0.01)
-
         for p in processes:
             p.join()
 
@@ -90,4 +87,6 @@ class MultiprocessedBinaryTreeGenerator(Generator):
 
                 queue.put((x, y, direction))
 
+                # For synchronization with animation.
+                time.sleep(ANIMATION_SYNC_TIME)
         queue.put('DONE')
