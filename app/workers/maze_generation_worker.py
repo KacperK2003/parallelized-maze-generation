@@ -7,7 +7,7 @@ from app.models.generator import Generator
 
 class MazeGenerationWorker(QObject):
     cell_updated = pyqtSignal(int, int)
-    finished = pyqtSignal()
+    finished = pyqtSignal(float)
 
     def __init__(self, maze: Maze, generator: Generator, parent=None):
         super().__init__(parent)
@@ -19,5 +19,4 @@ class MazeGenerationWorker(QObject):
         start = time.time()
         self._maze.generate_maze(generator)
         end = time.time()
-        print(end - start)
-        self.finished.emit()
+        self.finished.emit(end - start)

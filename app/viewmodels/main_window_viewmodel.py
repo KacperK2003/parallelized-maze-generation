@@ -28,5 +28,5 @@ class MainWindowViewModel(QObject):
     def on_generate_multithreaded(self):
         self.maze_viewmodel.generate_multithreaded.emit()
 
-    def on_generation_finished(self):
-        self.menu_viewmodel.generation_finished.emit()
+    def on_generation_finished(self, time: float):
+        self.menu_viewmodel.generation_finished.emit(time)

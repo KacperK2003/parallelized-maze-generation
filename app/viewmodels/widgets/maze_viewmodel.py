@@ -10,7 +10,7 @@ from app.workers.maze_generation_worker import MazeGenerationWorker
 class MazeViewModel(QObject):
     cell_updated = pyqtSignal(int, int)
     generation_started = pyqtSignal()
-    generation_finished = pyqtSignal()
+    generation_finished = pyqtSignal(float)
 
     generate_sequential = pyqtSignal()
     generate_multiprocessed = pyqtSignal()
@@ -79,8 +79,8 @@ class MazeViewModel(QObject):
 
         self._thread.start()
 
-    def on_generation_finished(self):
-        self.generation_finished.emit()
+    def on_generation_finished(self, time: float):
+        self.generation_finished.emit(time)
         if self._thread and self._thread.isRunning():
             self._thread.quit()
             self._thread.wait()

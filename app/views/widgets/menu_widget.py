@@ -1,5 +1,5 @@
 from PyQt6.QtCore import QSize, Qt
-from PyQt6.QtWidgets import QPushButton, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QPushButton, QVBoxLayout, QWidget, QLabel
 
 from app.viewmodels.widgets.menu_viewmodel import MenuViewModel
 
@@ -16,10 +16,15 @@ class MenuWidget(QWidget):
         self.gen_multiprocessed_button.setFixedSize(QSize(250, 50))
         self.gen_multithreaded_button = QPushButton('Generuj równolegle (wielowątkowo)')
         self.gen_multithreaded_button.setFixedSize(QSize(250, 50))
-
+        self.time_label = QLabel()
+        self.time_label.setFixedSize(QSize(250, 50))
+        self.time_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.time_label.setText('Czas: ...s')
+        
         vbox.addWidget(self.gen_sequence_button)
         vbox.addWidget(self.gen_multiprocessed_button)
         vbox.addWidget(self.gen_multithreaded_button)
+        vbox.addWidget(self.time_label)
         self.setLayout(vbox)
 
         self._viewmodel = viewmodel
@@ -31,8 +36,10 @@ class MenuWidget(QWidget):
         self.gen_multithreaded_button.clicked.connect(self.disable_widgets)
 
         self._viewmodel.generation_finished.connect(self.enable_widgets)
+        self._viewmodel.generation_finished.connect(self.set_time)
 
     def disable_widgets(self):
+        self.time_label.setText('Trwa pomiar...')
         self.gen_sequence_button.setDisabled(True)
         self.gen_multiprocessed_button.setDisabled(True)
         self.gen_multithreaded_button.setDisabled(True)
@@ -41,3 +48,6 @@ class MenuWidget(QWidget):
         self.gen_sequence_button.setDisabled(False)
         self.gen_multiprocessed_button.setDisabled(False)
         self.gen_multithreaded_button.setDisabled(False)
+
+    def set_time(self, time: float):
+        self.time_label.setText('Czas: ' + str(round(time, 2)) + 's')

@@ -5,7 +5,7 @@ class MenuViewModel(QObject):
     generate_multiprocessed = pyqtSignal()
     generate_multithreaded = pyqtSignal()
 
-    generation_finished = pyqtSignal()
+    generation_finished = pyqtSignal(float)
 
     def __init__(self, parent=None):
         super().__init__(parent)
