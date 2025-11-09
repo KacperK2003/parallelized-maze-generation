@@ -49,4 +49,4 @@ class MultithreadedBinaryTreeGenerator(Generator):
                     if self.on_cell_updated_callback:
                         self.on_cell_updated_callback(cell.x, cell.y)
 
-                time.sleep(0.01)
+                time.sleep(0.000001)
