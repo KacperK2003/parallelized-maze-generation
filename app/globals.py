@@ -1,0 +1,11 @@
+from PyQt6.QtCore import QSize
+
+NUM_OF_THREADS = 7
+NUM_OF_PROCESSES = 5
+TITLE = 'Parallelized Maze Generation'
+#WINDOW_SIZE = QSize(1900, 920)
+WINDOW_SIZE = QSize(1024, 720)
+#MAZE_WIDGET_SIZE = QSize(1500, 900)
+MAZE_WIDGET_SIZE = QSize(700, 700)
+#MAZE_CELL_SIZE = QSize(5, 5)
+MAZE_CELL_SIZE = QSize(10, 10)

@@ -34,4 +34,4 @@ class BinaryTreeGenerator(Generator):
                         self.on_cell_updated_callback(cell.x, cell.y)
 
                 # For GIL to free main thread.
-                #time.sleep(0.001)
+                time.sleep(0.0000000001)

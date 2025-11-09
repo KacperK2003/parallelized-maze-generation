@@ -1,19 +1,15 @@
 from PyQt6.QtCore import QSize, Qt
-from PyQt6.QtWidgets import QMainWindow, QPushButton, QHBoxLayout, QVBoxLayout, QLabel, QWidget
+from PyQt6.QtWidgets import QMainWindow, QHBoxLayout, QWidget
 
 from app.viewmodels.main_window_viewmodel import MainWindowViewModel
 
 from app.views.widgets.menu_widget import MenuWidget
 from app.views.widgets.maze_widget import MazeWidget
+from app.globals import TITLE, WINDOW_SIZE, MAZE_WIDGET_SIZE, MAZE_CELL_SIZE
 
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-
-        TITLE = 'Parallelized Maze Generation'
-        WINDOW_SIZE = QSize(1024, 720)
-        MAZE_WIDGET_SIZE = QSize(700, 700)
-        MAZE_CELL_SIZE = QSize(5, 5)
 
         self.setWindowTitle(TITLE)
         self.setFixedSize(WINDOW_SIZE)

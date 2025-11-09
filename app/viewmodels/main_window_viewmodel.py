@@ -7,8 +7,8 @@ class MainWindowViewModel(QObject):
     def __init__(self, maze_widget_size: QSize, maze_cell_size: QSize, parent=None):
         super().__init__(parent)
 
-        columns = int(maze_widget_size.width() / maze_cell_size.width())
-        rows = int(maze_widget_size.height() / maze_cell_size.height())
+        columns = maze_widget_size.width() // maze_cell_size.width()
+        rows = maze_widget_size.height() // maze_cell_size.height()
 
         self.menu_viewmodel = MenuViewModel()
         self.maze_viewmodel = MazeViewModel(rows, columns)

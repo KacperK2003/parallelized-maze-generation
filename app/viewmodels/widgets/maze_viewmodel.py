@@ -59,9 +59,6 @@ class MazeViewModel(QObject):
 
         self._thread.start()
 
-    """def on_generation_finished(self):
-        self.generation_finished.emit()
-        #self._thread = None #Psuje QThread: Destroyed while thread '' is still running"""
     def on_generation_finished(self):
         self.generation_finished.emit()
         if self._thread and self._thread.isRunning():

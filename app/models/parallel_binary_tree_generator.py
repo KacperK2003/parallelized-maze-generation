@@ -4,6 +4,7 @@ import multiprocessing
 
 from app.models.generator import Generator
 from app.models.cell import Cell
+from app.globals import NUM_OF_PROCESSES
 
 class ParallelBinaryTreeGenerator(Generator):
     def __init__(self, on_cell_updated_callback=None):
@@ -11,11 +12,10 @@ class ParallelBinaryTreeGenerator(Generator):
         self.on_cell_updated_callback = on_cell_updated_callback
 
     def generate(self, maze):
-        num_processes = 28
-        rows_per_proc = maze.rows // num_processes
+        rows_per_proc = maze.rows // NUM_OF_PROCESSES
         sections = [
-            (i * rows_per_proc, (i + 1) * rows_per_proc if i < num_processes - 1 else maze.rows)
-            for i in range(num_processes)
+            (i * rows_per_proc, (i + 1) * rows_per_proc if i < NUM_OF_PROCESSES - 1 else maze.rows)
+            for i in range(NUM_OF_PROCESSES)
         ]
 
         queue = multiprocessing.Queue()
@@ -38,10 +38,9 @@ class ParallelBinaryTreeGenerator(Generator):
             except Exception:
                 continue
 
-            if msg == "DONE":
+            if msg == 'DONE':
                 finished += 1
                 continue
-
 
             x, y, direction = msg
             if y >= maze.rows:
@@ -62,8 +61,6 @@ class ParallelBinaryTreeGenerator(Generator):
 
             if self.on_cell_updated_callback:
                 self.on_cell_updated_callback(x, y)
-
-            #time.sleep(0.001)
 
         for p in processes:
             p.join()
@@ -88,11 +85,9 @@ class ParallelBinaryTreeGenerator(Generator):
 
                 direction = rnd.choice(possible_dirs)
 
-                #time.sleep(0.005)
-
                 queue.put((x, y, direction))
 
-        queue.put("DONE")
+        queue.put('DONE')
 
 
 
@@ -109,7 +104,7 @@ class ParallelBinaryTreeGenerator(Generator):
 #         self.on_cell_updated_callback = on_cell_updated_callback
 
 #     def generate(self, maze):
-#         num_threads = 7
+#         num_threads = 14
 #         rows_per_thread = maze.rows // num_threads
 #         sections = []
 
@@ -148,4 +143,4 @@ class ParallelBinaryTreeGenerator(Generator):
 #                     if self.on_cell_updated_callback:
 #                         self.on_cell_updated_callback(cell.x, cell.y)
 
-#                 time.sleep(0.01)
+#                 #time.sleep(0.001)

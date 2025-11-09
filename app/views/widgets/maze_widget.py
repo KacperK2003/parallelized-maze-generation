@@ -3,7 +3,6 @@ from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel
 from PyQt6.QtGui import QPainter, QPen, QPixmap
 
 from app.viewmodels.widgets.maze_viewmodel import MazeViewModel
-from app.models.maze import Maze
 
 class MazeWidget(QWidget):
     def __init__(self, viewmodel: MazeViewModel, maze_widget_size: QSize, maze_cell_size: QSize, parent=None):
