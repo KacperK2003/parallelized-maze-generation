@@ -1,0 +1,47 @@
+# Parallel Maze Generation
+
+## Autor
+- Kacper Kozłowski WCY22IJ3S1
+
+## Opis
+Projekt ma na celu porównywać działanie generowania labiryntów przy użyciu algorytmu drzewa binarnego (binary tree algorithm) w różnych konfiguracjach. 
+Konfiguracje te to:
+- uruchomienie algorytmu sekwencyjnie;
+- uruchomienie algorytmu równolegle (wykorzystując pod procesy)
+- uruchomienie algorytmu równolegle (wykorzystując wielowątkowość - UWAGA, w Pythonie wielowątkowość nie działa w pełni przez mechanizm GIL).
+
+## Technologie
+- **Język:** Python
+- **Biblioteka:** PyQT6
+
+## Uruchomienie projektu
+
+### 1. Tworzenie i uruchomienie wirutalnego środowiska:
+**Windows:**
+```cmd
+python -m venv .venv
+.\.venv\Scripts\activate
+```
+Jeśli wyskoczy błąd ".venv\Scripts\Activate.ps1 cannot be loaded because running scripts is disabled on this system" należy wpisać komendę
+```cmd
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+```
+
+**Unix/macOS:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 2. Instalowanie bibliotek:
+```cmd
+pip install -r .\requirements.txt
+```
+
+### 3. Uruchomienie projektu:
+```cmd
+python main.py
+```
+
+### 4. Zmiana ustawień projektu:
+Niektóre ustawienia projektu można zmieniać poprzez zmianę wartości w pliku globals.py.
