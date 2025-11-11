@@ -3,7 +3,6 @@ from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel
 from PyQt6.QtGui import QPainter, QPen, QPixmap
 
 from app.viewmodels.widgets.maze_viewmodel import MazeViewModel
-from app.models.maze import Maze
 
 class MazeWidget(QWidget):
     def __init__(self, viewmodel: MazeViewModel, maze_widget_size: QSize, maze_cell_size: QSize, parent=None):
@@ -40,9 +39,15 @@ class MazeWidget(QWidget):
         x1, y1 = x0 + cell_w - 1, y0 + cell_h - 1
 
         with QPainter(self.canvas) as painter:
-            pen = QPen(Qt.GlobalColor.white)
-            pen.setWidth(1)
-            painter.setPen(pen)
+            black_pen = QPen(Qt.GlobalColor.black)
+            black_pen.setWidth(1)
+
+            painter.setPen(black_pen)
+            painter.drawLine(x0, y0, x1, y0)
+
+            white_pen = QPen(Qt.GlobalColor.white)
+            white_pen.setWidth(1)
+            painter.setPen(white_pen)
 
             if cell.walls[cell.Direction.NORTH]:
                 painter.drawLine(x0, y0, x1, y0)

@@ -7,22 +7,26 @@ class MainWindowViewModel(QObject):
     def __init__(self, maze_widget_size: QSize, maze_cell_size: QSize, parent=None):
         super().__init__(parent)
 
-        columns = int(maze_widget_size.width() / maze_cell_size.width())
-        rows = int(maze_widget_size.height() / maze_cell_size.height())
+        columns = maze_widget_size.width() // maze_cell_size.width()
+        rows = maze_widget_size.height() // maze_cell_size.height()
 
         self.menu_viewmodel = MenuViewModel()
         self.maze_viewmodel = MazeViewModel(rows, columns)
 
         self.menu_viewmodel.generate_sequential.connect(self.on_generate_sequential)
-        self.menu_viewmodel.generate_parallel.connect(self.on_generate_parallel)
+        self.menu_viewmodel.generate_multiprocessed.connect(self.on_generate_multiprocessed)
+        self.menu_viewmodel.generate_multithreaded.connect(self.on_generate_multithreaded)
 
         self.maze_viewmodel.generation_finished.connect(self.on_generation_finished)
         
     def on_generate_sequential(self):
         self.maze_viewmodel.generate_sequential.emit()
 
-    def on_generate_parallel(self):
-        self.maze_viewmodel.generate_parallel.emit()
+    def on_generate_multiprocessed(self):
+        self.maze_viewmodel.generate_multiprocessed.emit()
 
-    def on_generation_finished(self):
-        self.menu_viewmodel.generation_finished.emit()
+    def on_generate_multithreaded(self):
+        self.maze_viewmodel.generate_multithreaded.emit()
+
+    def on_generation_finished(self, time: float):
+        self.menu_viewmodel.generation_finished.emit(time)

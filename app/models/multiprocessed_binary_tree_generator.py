@@ -1,0 +1,92 @@
+import random as rnd
+import time
+import multiprocessing
+
+from app.models.generator import Generator
+from app.models.cell import Cell
+from app.globals import NUM_OF_PROCESSES, ANIMATION_SYNC_TIME
+
+class MultiprocessedBinaryTreeGenerator(Generator):
+    def __init__(self, on_cell_updated_callback=None):
+        super().__init__()
+        self.on_cell_updated_callback = on_cell_updated_callback
+
+    def generate(self, maze):
+        rows_per_proc = maze.rows // NUM_OF_PROCESSES
+        sections = [
+            (i * rows_per_proc, (i + 1) * rows_per_proc if i < NUM_OF_PROCESSES - 1 else maze.rows)
+            for i in range(NUM_OF_PROCESSES)
+        ]
+
+        queue = multiprocessing.Queue()
+        processes = []
+
+        for (start, end) in sections:
+            p = multiprocessing.Process(
+                target=self._process_section,
+                args=(maze.rows, maze.columns, start, end, queue)
+            )
+            p.start()
+            processes.append(p)
+
+        active = len(processes)
+        finished = 0
+
+        while finished < active:
+            try:
+                msg = queue.get()
+            except Exception:
+                continue
+
+            if msg == 'DONE':
+                finished += 1
+                continue
+
+            x, y, direction = msg
+            if y >= maze.rows:
+                continue
+
+            cell = maze.grid[y][x]
+
+            neighbor = None
+            if direction == Cell.Direction.EAST:
+                neighbor = maze.get_cells_east_neighbor(cell)
+            elif direction == Cell.Direction.SOUTH:
+                neighbor = maze.get_cells_south_neighbor(cell)
+            if neighbor:
+                neighbor.remove_wall(direction.opposite)
+
+            if direction:
+                cell.remove_wall(direction)
+
+            if self.on_cell_updated_callback:
+                self.on_cell_updated_callback(x, y)
+
+        for p in processes:
+            p.join()
+
+    @staticmethod
+    def _process_section(rows, columns, start_row, end_row, queue):
+        from app.models.cell import Cell
+
+        for y in range(start_row, end_row + 1):
+            for x in range(columns):
+                if x >= columns - 1 and y >= rows - 1:
+                    queue.put((x, y, None))
+
+                possible_dirs = []
+                if x < columns - 1:
+                    possible_dirs.append(Cell.Direction.EAST)
+                if y < rows - 1:
+                    possible_dirs.append(Cell.Direction.SOUTH)
+
+                if not possible_dirs:
+                    continue
+
+                direction = rnd.choice(possible_dirs)
+
+                queue.put((x, y, direction))
+
+                # For synchronization with animation.
+                time.sleep(ANIMATION_SYNC_TIME)
+        queue.put('DONE')
