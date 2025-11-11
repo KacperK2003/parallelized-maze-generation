@@ -7,7 +7,7 @@
 Projekt ma na celu porównywać działanie generowania labiryntów przy użyciu algorytmu drzewa binarnego (binary tree algorithm) w różnych konfiguracjach. 
 Konfiguracje te to:
 - uruchomienie algorytmu sekwencyjnie;
-- uruchomienie algorytmu równolegle (wykorzystując pod procesy)
+- uruchomienie algorytmu równolegle (wykorzystując pod procesy);
 - uruchomienie algorytmu równolegle (wykorzystując wielowątkowość - UWAGA, w Pythonie wielowątkowość nie działa w pełni przez mechanizm GIL).
 
 ## Technologie
