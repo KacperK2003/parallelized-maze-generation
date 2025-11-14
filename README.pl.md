@@ -54,7 +54,7 @@ python main.py
 Niektóre ustawienia projektu można zmieniać poprzez zmianę wartości w pliku **globals.py**.
 
 ## Licencje
-Kod źródłowy w tym repozytorium jest objęty licencją [**GPL v3** License](LICENSE).
+Kod źródłowy w tym repozytorium jest objęty licencją [**GPL v3**](LICENSE).
 
 Zależności zewnętrzne:
 
