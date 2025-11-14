@@ -1,4 +1,4 @@
-# Parallel Maze Generation
+# Parallelized Maze Generation
 > 🇵🇱 Wersja polska | 🇬🇧 [See the English version](README.md)
 
 ## Autor
