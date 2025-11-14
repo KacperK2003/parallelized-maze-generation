@@ -54,10 +54,10 @@ python main.py
 Some settings can be changed by changing values in the **globals.py** file.
 
 ## Licensing
-The source code in this repository is licensed under the [**GPL v3** License](LICENSE).
+The source code in this repository is licensed under the [**GPLv3** License](LICENSE).
 
 External dependencies:
 
 | Library | License |
 |------------|----------|
-| PyQT6 | [GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) |
+| PyQT6 | [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) |

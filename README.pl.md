@@ -54,10 +54,10 @@ python main.py
 Niektóre ustawienia projektu można zmieniać poprzez zmianę wartości w pliku **globals.py**.
 
 ## Licencje
-Kod źródłowy w tym repozytorium jest objęty licencją [**GPL v3**](LICENSE).
+Kod źródłowy w tym repozytorium jest objęty licencją [**GPLv3**](LICENSE).
 
 Zależności zewnętrzne:
 
 | Biblioteka | Licencja |
 |------------|----------|
-| PyQT6 | [GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) |
+| PyQT6 | [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) |
