@@ -3,6 +3,9 @@
 ## Autor
 - Kacper Kozłowski WCY22IJ3S1
 
+## Licencja
+Kod źródłowy w tym repozytorium jest objęty licencją GPLv3.
+
 ## Opis
 Projekt ma na celu porównywać działanie generowania labiryntów przy użyciu algorytmu drzewa binarnego (binary tree algorithm) w różnych konfiguracjach. 
 Konfiguracje te to:
