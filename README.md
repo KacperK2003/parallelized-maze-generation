@@ -1,10 +1,8 @@
 # Parallel Maze Generation
+> 🇵🇱 Wersja polska | 🇬🇧 [See the English version](README.md)
 
 ## Autor
-- Kacper Kozłowski WCY22IJ3S1
-
-## Licencja
-Kod źródłowy w tym repozytorium jest objęty licencją GPLv3.
+- Kacper Kozłowski ([@KacperK2003](https://github.com/KacperK2003))
 
 ## Opis
 Projekt ma na celu porównywać działanie generowania labiryntów przy użyciu algorytmu drzewa binarnego (binary tree algorithm) w różnych konfiguracjach. 
@@ -47,4 +45,13 @@ python main.py
 ```
 
 ### 4. Zmiana ustawień projektu:
-Niektóre ustawienia projektu można zmieniać poprzez zmianę wartości w pliku globals.py.
+Niektóre ustawienia projektu można zmieniać poprzez zmianę wartości w pliku **globals.py**.
+
+## Licencje
+Kod źródłowy w tym repozytorium jest objęty licencją **GPL v3**.
+
+Zależności zewnętrzne:
+
+| Biblioteka | Licencja |
+|------------|----------|
+| PyQT6 | [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) |
