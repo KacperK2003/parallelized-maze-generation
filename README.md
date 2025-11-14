@@ -13,7 +13,7 @@ These configurations are:
 
 ## Technologies
 - **Programming Language:** Python
-- **UI Library** PyQT6
+- **UI Library:** PyQT6
 
 ## Running the project
 
