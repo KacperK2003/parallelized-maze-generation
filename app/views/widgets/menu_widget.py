@@ -1,3 +1,12 @@
+# Parallelized Maze Generation
+# Copyright (C) 2025 Kacper Kozłowski
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# See the LICENSE file in the project root for full details.
+
 from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import QPushButton, QVBoxLayout, QWidget, QLabel
 
