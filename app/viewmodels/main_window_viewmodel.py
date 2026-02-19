@@ -23,7 +23,7 @@ class MainWindowViewModel(QObject):
         self.maze_viewmodel = MazeViewModel(rows, columns)
 
         self.menu_viewmodel.generate_sequential.connect(self.on_generate_sequential)
-        self.menu_viewmodel.generate_multiprocessed.connect(self.on_generate_multiprocessed)
+        self.menu_viewmodel.generate_multiprocess.connect(self.on_generate_multiprocess)
         self.menu_viewmodel.generate_multithreaded.connect(self.on_generate_multithreaded)
 
         self.maze_viewmodel.generation_finished.connect(self.on_generation_finished)
@@ -31,8 +31,8 @@ class MainWindowViewModel(QObject):
     def on_generate_sequential(self):
         self.maze_viewmodel.generate_sequential.emit()
 
-    def on_generate_multiprocessed(self):
-        self.maze_viewmodel.generate_multiprocessed.emit()
+    def on_generate_multiprocess(self):
+        self.maze_viewmodel.generate_multiprocess.emit()
 
     def on_generate_multithreaded(self):
         self.maze_viewmodel.generate_multithreaded.emit()

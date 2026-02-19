@@ -7,7 +7,7 @@
 #
 # See the LICENSE file in the project root for full details.
 
-from PyQt6.QtCore import QSize, Qt, QRect
+from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel
 from PyQt6.QtGui import QPainter, QPen, QPixmap
 
@@ -19,6 +19,10 @@ class MazeWidget(QWidget):
         self._viewmodel = viewmodel
         self.maze_widget_size = maze_widget_size
         self.maze_cell_size = maze_cell_size
+
+        self.vbox = None
+        self.label = None
+        self.canvas = None
 
         self.init_ui()
 

@@ -9,9 +9,12 @@
 
 from PyQt6.QtCore import QObject, QThread, pyqtSignal
 
+from typing import Type
+
 from app.models.maze import Maze
+from app.models.generator import Generator
 from app.models.binary_tree_generator import BinaryTreeGenerator
-from app.models.multiprocessed_binary_tree_generator import MultiprocessedBinaryTreeGenerator
+from app.models.multiprocess_binary_tree_generator import MultiprocessBinaryTreeGenerator
 from app.models.multithreaded_binary_tree_generator import MultithreadedBinaryTreeGenerator
 
 from app.workers.maze_generation_worker import MazeGenerationWorker
@@ -22,71 +25,47 @@ class MazeViewModel(QObject):
     generation_finished = pyqtSignal(float)
 
     generate_sequential = pyqtSignal()
-    generate_multiprocessed = pyqtSignal()
+    generate_multiprocess = pyqtSignal()
     generate_multithreaded = pyqtSignal()
 
     def __init__(self, rows: int, columns: int, parent=None):
         super().__init__(parent)
         self._maze = Maze(rows, columns)
         self._thread = None
+        self._worker = None
 
         self.generate_sequential.connect(self.on_generate_sequential)
-        self.generate_multiprocessed.connect(self.on_generate_multiprocessed)
+        self.generate_multiprocess.connect(self.on_generate_multiprocess)
         self.generate_multithreaded.connect(self.on_generate_multithreaded)
 
     def get_cell(self, x: int, y: int):
         return self._maze.grid[y][x]
-    
+
+    def _start_generation(self, generator_class: Type[Generator]):
+        self._maze.reset_maze()
+        self.generation_started.emit()
+
+        self._thread = QThread()
+        self._worker = MazeGenerationWorker(self._maze, generator_class)
+        self._worker.moveToThread(self._thread)
+
+        self._thread.started.connect(self._worker.run)
+        self._worker.cell_updated.connect(self.cell_updated.emit)
+        self._worker.finished.connect(self.on_generation_finished)
+        self._worker.finished.connect(self._thread.quit)
+        self._worker.finished.connect(self._worker.deleteLater)
+        self._thread.finished.connect(self._thread.deleteLater)
+
+        self._thread.start()
+
     def on_generate_sequential(self):
-        self._maze.reset_maze()
-        self.generation_started.emit()
+        self._start_generation(BinaryTreeGenerator)
 
-        self._thread = QThread()
-        self._worker = MazeGenerationWorker(self._maze, BinaryTreeGenerator)
-        self._worker.moveToThread(self._thread)
-
-        self._thread.started.connect(self._worker.run)
-        self._worker.cell_updated.connect(self.cell_updated.emit)
-        self._worker.finished.connect(self.on_generation_finished)
-        self._worker.finished.connect(self._thread.quit)
-        self._worker.finished.connect(self._worker.deleteLater)
-        self._thread.finished.connect(self._thread.deleteLater)
-
-        self._thread.start()
-
-    def on_generate_multiprocessed(self):
-        self._maze.reset_maze()
-        self.generation_started.emit()
-
-        self._thread = QThread()
-        self._worker = MazeGenerationWorker(self._maze, MultiprocessedBinaryTreeGenerator)
-        self._worker.moveToThread(self._thread)
-
-        self._thread.started.connect(self._worker.run)
-        self._worker.cell_updated.connect(self.cell_updated.emit)
-        self._worker.finished.connect(self.on_generation_finished)
-        self._worker.finished.connect(self._thread.quit)
-        self._worker.finished.connect(self._worker.deleteLater)
-        self._thread.finished.connect(self._thread.deleteLater)
-
-        self._thread.start()
+    def on_generate_multiprocess(self):
+        self._start_generation(MultiprocessBinaryTreeGenerator)
 
     def on_generate_multithreaded(self):
-        self._maze.reset_maze()
-        self.generation_started.emit()
-
-        self._thread = QThread()
-        self._worker = MazeGenerationWorker(self._maze, MultithreadedBinaryTreeGenerator)
-        self._worker.moveToThread(self._thread)
-
-        self._thread.started.connect(self._worker.run)
-        self._worker.cell_updated.connect(self.cell_updated.emit)
-        self._worker.finished.connect(self.on_generation_finished)
-        self._worker.finished.connect(self._thread.quit)
-        self._worker.finished.connect(self._worker.deleteLater)
-        self._thread.finished.connect(self._thread.deleteLater)
-
-        self._thread.start()
+        self._start_generation(MultithreadedBinaryTreeGenerator)
 
     def on_generation_finished(self, time: float):
         self.generation_finished.emit(time)

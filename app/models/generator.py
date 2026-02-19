@@ -15,6 +15,9 @@ if TYPE_CHECKING:
     from app.models.maze import Maze
 
 class Generator(ABC):
+    def __init__(self, on_cell_updated_callback=None):
+        self.on_cell_updated_callback = on_cell_updated_callback
+
     @abstractmethod
     def generate(self, maze: Maze):
         raise NotImplementedError()
