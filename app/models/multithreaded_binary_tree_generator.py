@@ -8,16 +8,13 @@
 # See the LICENSE file in the project root for full details.
 
 import concurrent.futures
-import random as rnd
-import time
 
-from app.models.generator import Generator
-from app.globals import NUM_OF_THREADS, ANIMATION_SYNC_TIME
+from app.models.binary_tree_generator import BinaryTreeGenerator
+from app.globals import NUM_OF_THREADS
 
-class MultithreadedBinaryTreeGenerator(Generator):
+class MultithreadedBinaryTreeGenerator(BinaryTreeGenerator):
     def __init__(self, on_cell_updated_callback=None):
-        super().__init__()
-        self.on_cell_updated_callback = on_cell_updated_callback
+        super().__init__(on_cell_updated_callback)
 
     def generate(self, maze):
         rows_per_thread = maze.rows // NUM_OF_THREADS
@@ -37,26 +34,4 @@ class MultithreadedBinaryTreeGenerator(Generator):
     def _process_section(self, maze, start_row, end_row):
         for y in range(start_row, end_row + 1):
             for cell in maze.grid[y]:
-                if cell.x >= maze.columns - 1 and cell.y >= maze.rows - 1:
-                    if self.on_cell_updated_callback:
-                        self.on_cell_updated_callback(cell.x, cell.y)
-                neighbors = []
-
-                south = (maze.get_cells_south_neighbor(cell), cell.Direction.SOUTH)
-                east = (maze.get_cells_east_neighbor(cell), cell.Direction.EAST)
-
-                if south[0]:
-                    neighbors.append(south)
-                if east[0]:
-                    neighbors.append(east)
-
-                if neighbors:
-                    neighbor, direction = rnd.choice(neighbors)
-                    neighbor.remove_wall(direction.opposite)
-                    cell.remove_wall(direction)
-
-                    if self.on_cell_updated_callback:
-                        self.on_cell_updated_callback(cell.x, cell.y)
-
-                # For GIL to free main thread and synchronization with animation.
-                time.sleep(ANIMATION_SYNC_TIME)
+                self._process_cell(maze, cell)

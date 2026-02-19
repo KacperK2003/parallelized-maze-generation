@@ -7,7 +7,6 @@
 #
 # See the LICENSE file in the project root for full details.
 
-from PyQt6.QtCore import QSize, Qt
 from PyQt6.QtWidgets import QMainWindow, QHBoxLayout, QWidget
 
 from app.viewmodels.main_window_viewmodel import MainWindowViewModel

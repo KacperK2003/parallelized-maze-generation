@@ -21,7 +21,7 @@ class Cell:
             if self == Cell.Direction.NORTH: return Cell.Direction.SOUTH
             if self == Cell.Direction.SOUTH: return Cell.Direction.NORTH
             if self == Cell.Direction.EAST: return Cell.Direction.WEST
-            if self == Cell.Direction.WEST: return Cell.Direction.EAST
+            return Cell.Direction.EAST
 
 
     def __init__(self, x: int, y: int):
@@ -41,5 +41,5 @@ class Cell:
 
     def reset_cell(self):
         self.visited = False
-        for dir in self.walls:
-            self.walls[dir] = True
+        for direction in self.walls:
+            self.walls[direction] = True

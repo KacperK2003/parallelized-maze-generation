@@ -11,14 +11,13 @@ import random as rnd
 import time
 import multiprocessing
 
-from app.models.generator import Generator
+from app.models.binary_tree_generator import BinaryTreeGenerator
 from app.models.cell import Cell
 from app.globals import NUM_OF_PROCESSES, ANIMATION_SYNC_TIME
 
-class MultiprocessedBinaryTreeGenerator(Generator):
+class MultiprocessBinaryTreeGenerator(BinaryTreeGenerator):
     def __init__(self, on_cell_updated_callback=None):
-        super().__init__()
-        self.on_cell_updated_callback = on_cell_updated_callback
+        super().__init__(on_cell_updated_callback)
 
     def generate(self, maze):
         rows_per_proc = maze.rows // NUM_OF_PROCESSES
@@ -44,7 +43,7 @@ class MultiprocessedBinaryTreeGenerator(Generator):
         while finished < active:
             try:
                 msg = queue.get()
-            except Exception:
+            except ValueError, OSError:
                 continue
 
             if msg == 'DONE':
