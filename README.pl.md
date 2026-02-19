@@ -19,8 +19,8 @@ Konfiguracje te to:
 
 ### 1. Klonowanie repozytorium
 ```bash
-git clone https://github.com/KacperK2003/ParallelizedMazeGeneration.git
-cd ParallelizedMazeGeneration
+git clone https://github.com/KacperK2003/parallelized-maze-generation.git
+cd parallelized-maze-generation
 ```
 
 ### 2. Tworzenie i uruchomienie wirutalnego środowiska:
@@ -58,6 +58,6 @@ Kod źródłowy w tym repozytorium jest objęty licencją [**GPLv3**](LICENSE).
 
 Zależności zewnętrzne:
 
-| Biblioteka | Licencja |
-|------------|----------|
-| PyQT6 | [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) |
+| Biblioteka | Licencja                                           |
+|------------|----------------------------------------------------|
+| PyQT6      | [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) |

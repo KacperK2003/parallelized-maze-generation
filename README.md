@@ -19,8 +19,8 @@ These configurations are:
 
 ### 1. Cloning the repository
 ```bash
-git clone https://github.com/KacperK2003/ParallelizedMazeGeneration.git
-cd ParallelizedMazeGeneration
+git clone https://github.com/KacperK2003/parallelized-maze-generation.git
+cd parallelized-maze-generation
 ```
 
 ### 2. Creating and running the virtual environment:
@@ -58,6 +58,6 @@ The source code in this repository is licensed under the [**GPLv3** License](LIC
 
 External dependencies:
 
-| Library | License |
-|------------|----------|
-| PyQT6 | [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) |
+| Library | License                                            |
+|---------|----------------------------------------------------|
+| PyQT6   | [GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) |
